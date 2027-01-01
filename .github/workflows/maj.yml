@@ -1,0 +1,43 @@
+name: Mise à jour et mise en ligne
+on:
+  schedule:
+    - cron: '22 18 * * 1,4'   # lundi et jeudi, 19 h 22 en hiver, 20 h 22 en été
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: coach
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Mise à jour des données
+        if: github.event_name != 'push'
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          bash outils/lance.sh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -qm "Mise à jour automatique"
+          git push
+      - name: Préparation du site
+        run: |
+          mkdir _site
+          cp index.html moteur.js usage.js data.json persos.json manifest.webmanifest *.webp *.png _site/
+      - uses: actions/upload-pages-artifact@v3
+      - id: pages
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coach Dokkan</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coach Dokkan"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4731c">
+<link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17120f);--ink:light-dark(#1b1512,#fbf3ec);--soft:light-dark(#6a5d55,#c4b4a8);--line:light-dark(#e6dcd5,#3d322b);--or:light-dark(#f4731c,#d85c0c);--bl:light-dark(#1c3fae,#9db4ff);--pl:light-dark(#fdeee2,#271d17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "M PLUS 1p",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--or);color:#1b0d03;padding:18px max(4vw,16px) 0}
+h1{font:400 clamp(30px,6vw,44px)/1.05 "Dela Gothic One",system-ui,sans-serif;margin:0 0 14px}
+h2{font:400 22px/1.2 "Dela Gothic One",system-ui,sans-serif;margin:0 0 4px}
+h3{font-size:16px;font-weight:800;margin:0 0 8px}
+main{max-width:1100px;margin:auto;padding:20px max(4vw,16px) 56px}
+button,select{font:inherit;color:inherit;min-height:44px;border-radius:10px;cursor:pointer}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+nav{display:flex;gap:4px;overflow-x:auto}nav button{flex:none}@media(max-width:480px){nav{gap:0}nav button{padding-left:7px!important;padding-right:7px!important;font-size:14px!important}}@media(max-width:375px){nav button{padding-left:5px!important;padding-right:5px!important;font-size:13px!important}}
+.maj{margin:-8px 0 12px;font-size:14px;font-weight:700}
+.ev{display:block;width:100%;aspect-ratio:4;background-size:100% auto;background-repeat:no-repeat}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}.filt button{min-height:40px;padding:6px 12px;border-radius:99px;border:2px solid var(--line);background:none;color:inherit;font:inherit;font-weight:700;font-size:14px}.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#q{width:100%;max-width:520px;box-sizing:border-box;min-height:44px;padding:8px 12px;font:inherit;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:inherit}
+.regle{border-left:4px solid var(--bl);padding:8px 12px;margin:12px 0;background:var(--card,transparent)}.regle p{margin:2px 0}.por{border-top:1px solid var(--line);padding-top:16px}.por:first-child{border:0}a.p{color:inherit;text-decoration:none}.p small{display:block;color:var(--soft);font-size:13px;margin-top:3px}summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:24px}
+.v{display:inline-block;font-weight:800;font-size:14px;padding:2px 10px;border-radius:99px;margin:2px 0}.v1{background:var(--bl);color:var(--bg)}.v2{background:var(--line)}.v3{background:var(--ink);color:var(--bg)}
+nav button{border:0;background:none;font-weight:800;padding:8px 14px;border-radius:12px 12px 0 0;color:#1b0d03}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.evs{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 12px;margin-bottom:12px}
+.evs button{flex:none;width:210px;border:3px solid transparent;background:var(--pl);padding:6px;text-align:left;font-size:14px;line-height:1.25;font-weight:700;display:flex;flex-direction:column;gap:6px}
+.evs button[aria-pressed=true]{border-color:var(--or)}
+.evs small{font-size:13px;font-weight:400;color:var(--soft)}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
+select{width:100%;max-width:520px;background:var(--bg);border:2px solid var(--line);padding:8px 10px;font-size:16px}
+.boss{display:flex;flex-wrap:wrap;gap:12px 20px;margin:16px 0;align-items:center}
+.boss>div{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips button{border:2px solid var(--line);background:none;padding:6px 14px;font-size:15px;font-weight:700;text-align:left}
+.chips button[aria-pressed=true]{background:var(--bl);border-color:var(--bl);color:var(--bg)}
+.team{background:var(--pl);border-radius:18px;padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.team .f{grid-column:1/-1}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}
+.team .g{grid-template-columns:repeat(2,minmax(0,150px))}.team .f .g{grid-template-columns:repeat(3,minmax(0,150px))}
+.p{border:0;background:none;padding:0;text-align:center;font-size:13px;line-height:1.25;display:block;width:100%;align-self:start}
+.im{display:block;width:100%;aspect-ratio:1;background-repeat:no-repeat;position:relative}
+.im.s{width:58px;flex:none}
+.p b{display:block;font-weight:700;overflow-wrap:break-word}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--or);color:#1b0d03;margin-top:3px}
+.tag.a{background:var(--bl);color:var(--bg)}
+.note{color:var(--soft);font-size:14px;max-width:68ch}
+.no{background:var(--pl);border-radius:18px;padding:18px}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:center}
+.row:first-of-type{border:0}
+.row p{margin:4px 0;font-size:15px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;max-width:360px}.bar i{display:block;height:100%;background:var(--or)}
+.top{background:var(--pl);border-radius:18px;padding:18px;grid-template-columns:minmax(110px,190px) minmax(0,1fr);border:0;margin-bottom:8px}
+section{margin-bottom:36px}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);max-width:460px;width:calc(100% - 32px);padding:20px;max-height:88vh;overflow:auto}
+dialog::backdrop{background:#000a}
+
+dialog p{margin:10px 0}
+dialog button{border:2px solid var(--line);background:none;padding:8px 18px;font-weight:700}
+a{color:var(--bl)}
+@media(max-width:600px){.team{grid-template-columns:minmax(0,1fr);padding:14px}.evs button{width:172px}nav button{padding:8px 10px;font-size:15px}.row{grid-template-columns:76px minmax(0,1fr)}.top{grid-template-columns:110px minmax(0,1fr)}}
+.im .in{position:absolute;right:0;bottom:0;width:38%;border-radius:8px;background-color:var(--bg);outline:2px solid var(--bg)}
+.act{border:2px solid var(--bl);background:none;color:var(--bl);font-weight:800;font-size:14px;padding:4px 10px;min-height:44px;width:100%;margin-top:6px}.act.on{border-color:var(--line);color:var(--soft)}
+.plus{background:var(--bl);color:var(--bg);border:0;font-weight:800;padding:10px 18px;font-size:16px}
+.barre{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}.barre p{margin:0}
+#aj{max-width:760px;height:88vh;padding:0}#aj[open]{display:flex;flex-direction:column}#aj .h{padding:16px 16px 8px;border-bottom:1px solid var(--line)}#aj .c{padding:16px;overflow:auto;flex:1}#aj .h div.t{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}#aj #aq{width:100%;min-height:48px;padding:8px 12px;font:inherit;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:inherit}#aj .filt{margin:8px 0 0}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;width:max-content;max-width:calc(100% - 32px);z-index:9}#toast:empty{display:none}
+.ch{width:100%;max-width:520px;min-height:48px;padding:8px 12px;font:inherit;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:inherit}
+.cas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin:8px 0 12px}
+.ca{text-align:left;background:var(--pl);border:0;color:inherit;font:inherit;font-size:15px;line-height:1.3;padding:10px;border-radius:14px;display:flex;flex-direction:column;gap:6px;align-items:stretch}.ca small{font-size:14px;color:var(--soft)}.ca .ds{color:var(--ink)}
+.mini{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;align-items:center}.mini i{font-style:normal;font-weight:800;text-align:center}
+.fo{display:block;text-align:center;font-size:13px;color:var(--soft);margin-top:3px}.li{text-align:left;margin-top:4px}
+#evs .cb .bo{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}#evs .cb .im.s{width:100%}
+.boss.nb{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;align-items:start}.boss.nb>div{flex-direction:column;text-align:center;gap:2px;font-size:13px}.chips.mis{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}.chips.mis button{flex:none}.chips.md{margin:14px 0 8px}.chips.md button{flex:1}
+.ur{color:light-dark(#a83f00,#ff9a5c)}.tag.z{background:var(--ink);color:var(--bg)}.tag.n{background:var(--line);color:inherit}
+.zc{border-radius:14px;padding:6px 4px;outline:2px solid transparent}.zc.on{outline-color:var(--bl);background:var(--pl)}
+#toast button{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-weight:800;padding:4px 8px;min-height:36px}
+.tag.k{background:var(--bl);color:var(--bg)}.chips.db{margin:6px 0 8px;flex-wrap:nowrap}.chips.db button{flex:1;text-align:center;min-height:46px;padding:6px 0;font-size:18px}
+.arb{list-style:none;counter-reset:a;margin:8px 0 12px;padding:0;display:grid;gap:6px}.arb li{counter-increment:a;display:flex;align-items:center;gap:10px;background:var(--pl);border-radius:12px;padding:8px 12px}.arb li:before{content:counter(a);font-weight:800;font-size:18px}.arb li small{margin-left:auto;white-space:nowrap;color:var(--soft);font-size:14px}.arb li:first-child{outline:2px solid var(--bl)}
+.ap{width:18px;height:18px;border-radius:5px;flex:none}.ap.j{background:#f5c02c}.ap.r{background:#e2451f}.ap.b{background:#2f7be8}
+#ed{scroll-margin-top:8px}#d{max-width:640px}#d h3{margin-top:18px}#d .team{padding:12px}
+#toast{pointer-events:none}#toast button{pointer-events:auto}#d #toast{bottom:auto;top:16px}.al{outline:2px solid var(--or);margin:12px 0}.al p{margin:4px 0}textarea.ch{display:block;max-width:none;font-size:14px;resize:vertical}#aj h3{margin:18px 0 4px}#aj #ax{flex:none;white-space:nowrap}
+</style></head><body>
+<header><h1>Coach Dokkan</h1><p class="maj" id="maj"></p><nav role="tablist" id="nav"><button role="tab" data-v="dep">Départ</button><button role="tab" data-v="eq">Équipes</button><button role="tab" data-v="por">Portails</button><button role="tab" data-v="lr">À monter</button><button role="tab" data-v="box">Ma box</button></nav></header><div id="al"></div>
+<main id="m"><p>Chargement de ta box…</p></main>
+<dialog id="d"></dialog><dialog id="aj" aria-label="Ajouter un perso"></dialog><div id="toast" role="status"></div>
+<script src="moteur.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const loc=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},garde=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+/* réglages lus : une entrée abîmée est ignorée au lieu de bloquer l'appli */
+const net1=(c,v)=>{if(!v||typeof v!=='object'||Array.isArray(v))return null;const o={o:v.o?1:0,d:typeof v.d==='string'&&!isNaN(Date.parse(v.d))?v.d:'2000-01-01T00:00:00.000Z'};if(c==='faits'){o.ds=Math.max(0,+v.ds||0);return o}
+ if(v.m!==undefined)o.m=v.m?1:0;if(v.z!==undefined)o.z=v.z===null?null:v.z?1:0;if(v.k!==undefined)o.k=Math.min(4,Math.max(0,Math.round(+v.k)||0));return o};
+const net=(c,T)=>{const r={};if(T&&typeof T==='object'&&!Array.isArray(T))for(const i in T)if(/^[\w-]{1,40}$/.test(i)){const v=net1(c,T[i]);if(v)r[i]=v}return r};
+let D,U,B,M,MN,db=null,down=null,AJ=net('ajouts',loc('coach-ajouts',{})),FA=net('faits',loc('coach-faits',{})),memo=new Map,s=Object.assign({v:'dep',md:'max',dg:'Pour toi',e:'1784',l:0,t:0,g:'Red Zone'},loc('coach',{}),{q:'',dq:'',bq:'',bt:'Tous',bf:'Tous',aq:'',at:'Tous',n:{}});
+const TY=['AGI','TEC','INT','PUI','END'];
+/* ---------- images */
+const pos=(f,k,w,h)=>`background-image:url(${f});background-size:${w*100}% ${h*100}%;background-position:${(k%w)/(w-1)*100}% ${h>1?Math.floor(k/w)/(h-1)*100:0}%`;
+const vg=k=>pos(`v${Math.floor(k/100)}.webp?${Math.min(D.nv,(Math.floor(k/100)+1)*100)}`,k%100,10,10);
+const im=(k,ins)=>`<span class="im" style="${vg(k)}">${ins!=null&&ins!==k?`<span class="im in" style="${vg(ins)}"></span>`:''}</span>`;
+/* ---------- box : captures + ajouts faits dans l'appli */
+/* AJ[id] = {o:1 dans la box ou 0 retiré, m:1 monté au max, z:1 éveil Z fait ou 0 pas fait, k:0 à 4 doublons débloqués dans l'arbre de potentiel, d:date} */
+const sup=u=>(u.m||[]).some(m=>m.m.includes('SUPER')),vmax=u=>u.r==='LR'?150:120;
+function refaire(){for(const i in U){const u=U[i];if(u.f0!=null){u.f=u.f0;u.z=u.z0;if(u.fs)u.fs=u.fs0;delete u.f0}}B={};for(const i in D.box)if(!(AJ[i]&&!AJ[i].o)&&U[i])B[i]={...D.box[i]};for(const i in AJ)if(AJ[i].o&&U[i]&&!B[i])B[i]={r:'SSR',v:1,n:1};
+ for(const i in B){const b=B[i],u=U[i],a=AJ[i]||{};if(a.m){b.r=u.r;b.v=Math.max(b.v,vmax(u));delete b.a;b.m=1}if(u.z!=null)b.z=a.z!=null?a.z:u.r==='UR'&&b.r==='UR'&&b.v>120&&!sup(u)?1:null}
+ /* doublons débloqués : la force du perso monte, partout dans l'appli */
+ for(const i in B){const k=AJ[i]&&+AJ[i].k||0,u=U[i];if(k){B[i].k=k;const w=COACH.avec(u,k);u.f0=u.f;u.z0=u.z;u.fs0=u.fs;u.f=w.f;u.z=w.z;if(u.fs)u.fs=w.fs}}
+ M=COACH.moteur(U,Object.keys(B));
+ /* « Maintenant » : seulement les persos sous leur forme finale et à 80 % du niveau max au moins, avec leur force d'aujourd'hui */
+ const V={};for(const i in B)if(pret(i)){const u=U[i],z=B[i].z===1;V[i]={...u,f:z?u.z:u.f,z:0,...(u.fs?{fs:[z?u.fs[1]:u.fs[0],0]}:{}),L:z?u.L:u.L0||u.L}}
+ MN=COACH.moteur(V,Object.keys(V));memo.clear();relie();usage()}
+/* nombre d'équipes de chaque perso : celui de la mise à jour vaut pour la box de départ, il est recalculé en arrière-plan quand la box ou les doublons changent */
+let uw=null,ut,connu=true;
+function usage(){clearTimeout(ut);if(uw){uw.terminate();uw=null}D.u0=D.u0||D.u;const ids=Object.keys(B).sort(),k=ids.filter(i=>B[i].k).map(i=>i+':'+B[i].k),b=Object.keys(D.box).filter(i=>U[i]).sort();
+ if(!k.length&&ids.join()===b.join()){D.u=D.u0;connu=true;return}
+ const c=[D.date,D.nl,k.join(),ids.filter(i=>!D.box[i]).join(),b.filter(i=>!B[i]).join()].join('|'),v=loc('coach-usage',{});if(v.c===c&&v.u){D.u=v.u;connu=true;return}
+ connu=false;ut=setTimeout(()=>{try{uw=new Worker('usage.js');uw.onerror=()=>{uw=null};uw.onmessage=({data:m})=>{uw=null;D.u=m.u;connu=true;garde('coach-usage',m);if(s.v!=='lr')return;if($('aj').open||$('d').open)sale=true;else{const y=scrollY;draw(1);scrollTo(0,y)}};uw.postMessage({D:{E:D.E,B:D.B},U,ids,c})}catch{uw=null}},1200)}
+const pret=i=>{const b=B[i],u=U[i];return b.r===u.r&&b.a==null&&(!b.n||b.m)&&b.v>=.8*vmax(u)};
+const mot=()=>s.md==='now'?MN:M;
+/* au max, ce perso n'est fort qu'avec un éveil Z que l'appli ne sait pas fait */
+const zdep=i=>{const u=U[i];return s.md!=='now'&&u.z>=60&&u.f<60&&B[i]&&B[i].z!==1};
+const equipe=(l,t)=>{const r=COACH.regle(D,l,t),k=s.md+'|'+s.e+'|'+l.n+'|'+(t.cs||'')+t.n+t.t5+l.n;let x=memo.get(k);if(x===undefined){x=mot().best(r)||mot().diag(r);memo.set(k,x)}return x};
+const eveil=i=>{const b=B[i],u=U[i];return b&&b.r!=='LR'&&u.r==='LR'?`${b.r} à passer LR`:b&&b.r!==u.r?`${b.r} à éveiller`:''};
+const actu=i=>B[i]?(B[i].a??(B[i].n&&!B[i].m?U[i].a:null)):null;
+const perso=(i,tag='',cl='',zt=0)=>{const u=U[i],b=B[i]||{},e=eveil(i);return `<button class="p" data-p="${esc(i)}" aria-label="${esc(u.n)}, voir la fiche">${im(u.v,actu(i))}<b>${esc(u.n)}</b>${e?`<span class="tag">${e}</span> `:b.r==='LR'&&b.v<149?`<span class="tag">niv. ${+b.v}</span> `:''}${b.r&&zt&&zdep(i)?`<span class="tag z">${sup(u)?'Super éveil Z':'Éveil Z'}${b.z===0?' à faire':' ?'}</span> `:''}${b.k?`<span class="tag k">${dbl(b.k)}</span> `:''}${tag?`<span class="tag ${cl}">${tag}</span>`:''}</button>`};
+const nbp=n=>`${n} perso${n>1?'s':''}`;
+const dbl=k=>`${k} doublon${k>1?'s':''}`,c100=x=>Math.min(100,+x);
+const persoZ=(i,t,c)=>perso(i,t,c,1);
+const court=v=>{const n=+String(v).replace(/,/g,'');return n>=1e9?(n/1e9).toLocaleString('fr',{maximumFractionDigits:2})+' Md':n>=1e6?(n/1e6).toLocaleString('fr',{maximumFractionDigits:1})+' M':n.toLocaleString('fr')};
+const medal=u=>(u.m||[]).map(m=>`<p>Éveil Z extrême : <b>${m.n?m.n+' médailles':'médaille'} ${esc(m.m)}</b>${m.ev.length?m.ev.map(z=>`<br>Événement : ${esc(z.nom)} (${z.ok?'ouvert':'fermé en ce moment'})`).join(''):'<br>Événement non trouvé sur le site'}</p>`).join('');
+const etapes=i=>{const u=U[i],b=B[i];if(!u.ev||!u.ev.length||b&&b.r===u.r&&b.a==null&&!(b.n&&!b.m))return'';const e=b&&b.r==='UR'&&b.v>100&&u.ev.length>1?u.ev.slice(-1):u.ev;return `<p>Médailles d'éveil Dokkan : ${e.map((x,j)=>`<br>${e.length>1?j+1+'. ':''}<b>${x.map(esc).join(', ')}</b>`).join('')}</p>${ou(i)}`};
+const pl=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),mots=q=>pl(q).trim().split(/\s+/).filter(Boolean);
+const cher=(u,q)=>q.every(w=>(u._||(u._=pl([u.n,u.s,u.e,u.t,u.r].join(' ')))).includes(w));
+const GR=['Red Zone','Bataille suprême','Défis','Zone Z','Battle Road','Éveils','Tous'];
+const filt=(L,a,at)=>`<div class="filt">${L.map(g=>`<button data-${at}="${g}" aria-pressed="${g===a}">${g}</button>`).join('')}</div>`;
+/* ---------- menu Départ : qui a besoin de quoi, et quel événement le donne */
+let BES,SRC,AI;
+/* médailles d'éveil Dokkan qu'il manque à un perso de la box */
+const manque=i=>{const u=U[i],b=B[i],d=u.dm||[];if(!b||!d.length)return[];if(u.r==='LR')return b.r==='LR'?[]:b.r==='UR'&&b.v>100&&d.length>1?d.slice(-1):d;return b.r==='UR'&&b.v>=100?[]:d};
+const utileZ=u=>u.z>=45&&u.z-u.f>=5;
+function relie(){BES=new Map;SRC=new Map;AI=new Map;const aj=(m,k,v)=>{let a=m.get(k);if(!a)m.set(k,a=[]);a.push(v)};
+ for(const a of D.A||[])for(const m of a.md||[])aj(SRC,m,a);
+ for(const i in B){const u=U[i];for(const m of new Set(manque(i).flat()))aj(BES,m,[i,u.r==='LR'?'À passer LR':'À éveiller']);if(utileZ(u)&&B[i].z!==1)for(const m of u.m||[]){if(m.id)aj(BES,m.id,[i,'Éveil Z']);for(const z of m.ev)aj(BES,'z'+z.i,[i,'Éveil Z'])}}}
+/* persos de la box à améliorer grâce à l'événement a, du plus fort au moins fort */
+function aide(a){let r=AI.get(a.id);if(!r){const o=new Map;for(const k of[...(a.md||[]),...(a.g==='Z Battles'?['z'+a.id]:[])])for(const[i,w]of BES.get(k)||[])if(!o.has(i)||w!=='Éveil Z')o.set(i,w);AI.set(a.id,r=[...o].sort((x,y)=>Math.max(U[y[0]].f,U[y[0]].z||0)-Math.max(U[x[0]].f,U[x[0]].z||0)))}return r}
+const gagne=a=>(a.cd||[]).filter(i=>U[i]&&!B[i]).sort((x,y)=>top1(U[y])-top1(U[x]));
+const interet=a=>aide(a).reduce((t,[i,w])=>t+(top1(U[i])>=60?Math.pow(top1(U[i])/100,2)*(w==='Éveil Z'?.6:1):0),0)+gagne(a).reduce((t,i)=>t+(top1(U[i])>=60?.5:0),0);
+const reste=a=>Math.max(0,a.ds-(FA[a.id]&&FA[a.id].o?FA[a.id].ds||0:0)),pris=a=>a.ds>0&&!reste(a);
+const jfin=x=>{if(!x||x.endsWith('2038'))return null;const[j,m,a]=x.split('/');return Math.round((new Date(+a,m-1,+j)-new Date(new Date().setHours(0,0,0,0)))/864e5)};
+const fini=x=>{const j=jfin(x.fin);return j!==null&&j<0};
+const DG=['Pour toi','Événements','Défis','Z Battles','Histoire','DB Stories','Autres modes'];
+const ban=a=>{const e=a.g==='Défis'?D.E.findIndex(x=>x.id===a.id):-1;return e>=0?`<span class="ev" style="${pos('events.webp?'+D.date,e,5,Math.ceil(D.E.length/5))}"></span>`:a.ba?`<span class="ev" style="${pos(a.ba[0]+'.webp?'+D.date,a.ba[1],5,a.ba[2])}"></span>`:''};
+const etat=a=>`${a.ferme?'Fermé en ce moment, le dernier s\'est fini le '+esc(a.ferme):a.deb?'Commence le '+esc(a.deb):jfin(a.fin)!==null?(jfin(a.fin)<=10?`<b class="ur">${jfin(a.fin)<1?'Finit aujourd\'hui':jfin(a.fin)===1?'Finit demain':`Finit dans ${jfin(a.fin)} jours`}</b>`:'Fin le '+esc(a.fin)):'Permanent'}${a.ds?pris(a)?', DS déjà prises':`, <b class="ds">${reste(a)} DS</b>${a.ms?' en missions':''}`:''}`;
+const carte=a=>{const x=aide(a),g=gagne(a).filter(i=>top1(U[i])>=45),f=x.filter(y=>top1(U[y[0]])>=45),k=f.length?f:x;return `<button class="ca" data-a="${esc(a.id)}">${ban(a)}<b>${esc(a.nom)}</b><small>${etat(a)}</small>${k.length?`<span class="mini">${k.slice(0,5).map(([i])=>im(U[i].v)).join('')}${k.length>5?`<i>+${k.length-5}</i>`:''}</span><small>${x.length} perso${x.length>1?'s':''} à améliorer ici</small>`:''}${g.length?`<span class="mini">${g.slice(0,5).map(i=>im(U[i].v)).join('')}</span><small>${g.length} perso${g.length>1?'s':''} à gagner ici</small>`:''}</button>`};
+function dep(){
+ const A=(D.A||[]).filter(a=>!fini(a)),q=mots(s.dq||''),toi=s.dg==='Pour toi',n=s.n.dep||24,par=(a,b)=>pris(a)-pris(b)||interet(b)-interet(a)||reste(b)-reste(a);
+ const L=q.length?A.filter(a=>q.every(w=>(a._||(a._=pl(a.nom+' '+a.g))).includes(w)||aide(a).some(([i])=>cher(U[i],[w])))):toi?A.filter(a=>interet(a)>0).sort((a,b)=>interet(b)-interet(a)):A.filter(a=>a.g===s.dg).sort(par);
+ const S=L.filter(a=>!a.ferme).reduce((t,a)=>t+reste(a),0);let tot='';
+ if(toi&&!q.length){const F=A.filter(a=>jfin(a.fin)!==null&&!a.deb&&(reste(a)>0||aide(a).length)).sort((a,b)=>jfin(a.fin)-jfin(b.fin)||reste(b)-reste(a)),k=s.n.fb?99:3;
+  if(F.length)tot=`<h2>Finit bientôt</h2><p class="note"><b>${F.reduce((t,a)=>t+reste(a),0).toLocaleString('fr')} DS</b> à prendre avant la fin de ces ${F.length} événements.</p><div class="cas">${F.slice(0,k).map(carte).join('')}</div>${F.length>k?`<button class="act" data-fb="1">Voir les ${F.length-k} autres</button>`:''}<h2 style="margin-top:28px">Les plus utiles pour ta box</h2>`}
+ return `${tot}<p class="note">${q.length?L.length+' résultats.':toi?'Du plus utile au moins utile.':`${L.filter(a=>!a.ferme&&!a.deb).length} ouverts, <b>${S.toLocaleString('fr')} DS</b> encore à prendre.`}</p><div class="cas">${L.slice(0,n).map(carte).join('')||'<p>Rien ne correspond.</p>'}</div>${L.length>n?`<button class="act" data-dn="1">Voir plus (${L.length-n})</button>`:''}`}
+function depP(){return `<label for="dq">Cherche un événement, un mode ou un perso</label><input id="dq" class="ch" type="search" placeholder="Broly, Cell Game, Z Battle…" autocomplete="off" value="${esc(s.dq||'')}">${filt(DG,s.dq?'':s.dg,'dg')}<div id="dl">${dep()}</div><p class="note">Je ne peux pas voir les DS que tu as déjà prises dans le jeu : ouvre un événement et touche « J'ai pris toutes les DS » pour le noter. Événements, DS et récompenses : <a href="https://dbz-dokkanbattle.com/" target="_blank" rel="noopener">DBZ Dokkan Battle France</a>.</p>${neuf()}`}
+/* fiche d'un événement */
+let dou=null;
+const zeq=a=>{const te=(a.z&&a.z.te)||[],c=(a.z&&a.z.c)||[],k='z|'+s.md+a.id,M=mot();let x=memo.get(k);if(x===undefined){x=M.best({te});if(x&&c.length)for(const n of[6,5,4,3]){const y=M.best({te,c:[[c,n]]});if(y&&y.sc>=.85*x.sc){x=y;break}}memo.set(k,x||(x=null))}return x};
+const choix=()=>`<div class="chips md"><button data-md="max" aria-pressed="${s.md!=='now'}">Au max</button><button data-md="now" aria-pressed="${s.md==='now'}">Maintenant</button></div>`;
+const zpt=()=>Object.keys(B).filter(i=>{const u=U[i];return pret(i)&&u.z-u.f>=5&&u.z>=45}).sort((a,b)=>eu(b)-eu(a)||U[b].z-U[a].z);
+const zrest=()=>zpt().filter(i=>B[i].z==null).length;
+const mdn=()=>s.md==='now'?`<p class="note">Seulement tes persos sous leur forme finale, à 80 % du niveau max ou plus.</p>${zrest()?`<button class="act" data-zz="1">Coche tes éveils Z déjà faits (${zrest()} à vérifier)</button>`:''}`:'';
+const six=x=>{const tg=i=>i===x.l?'Leader':'',perso=(i,t,c)=>persoZ(i,t,c),r=x.r;return `<div class="team"><div><h3>Duo 1, toujours ensemble</h3><div class="g">${r.a.map(i=>perso(i,tg(i))).join('')}</div></div><div><h3>Duo 2, toujours ensemble</h3><div class="g">${r.b.map(i=>perso(i,tg(i))).join('')}</div></div><div class="f"><h3>Flottants, à la 3e place</h3><div class="g">${r.f.map(i=>perso(i,tg(i))).join('')}${perso(x.l,'Ami à choisir','a')}</div></div></div>`};
+function even(id){const a=D.A.find(x=>x.id===id);if(!a)return;dou=id;fid='';const x=aide(a),g=gagne(a),z=a.z,ta=(a.cd||[]).length-g.length;
+ const gr=(L,f,n)=>`<div class="g">${L.slice(0,n).map(f).join('')}</div>${L.length>n?`<details><summary>${L.length-n} autres</summary><div class="g">${L.slice(n).map(f).join('')}</div></details>`:''}`;
+ let eqp='';if(a.g==='Défis'&&D.E.some(e=>e.id===a.id))eqp=`<button class="plus" data-va="${esc(a.id)}" style="width:100%">Voir la meilleure équipe</button>`;
+ else if(!a.ferme&&a.g!=='Autres modes'){const y=zeq(a);if(y){const c=z&&z.c.length?y.tm.filter(i=>U[i].k.some(k=>z.c.includes(k))).length:0;eqp=`<h3>Meilleure équipe de ta box</h3>${choix()}${mdn()}${z&&(z.te.length||z.c.length)?`<p>${z.te.length?`Types efficaces aux derniers niveaux : <b>${z.te.map(t=>esc(t.join(' '))).join(', ')}</b>.`:'Tous les types sont efficaces.'}${z.c.length?` Catégorie efficace : <b>${z.c.map(c=>esc(D.cat[c]||'')).join(', ')}</b> (${c} sur 6 dans cette équipe).`:''}</p>`:z?'':'<p class="note">Équipe sans règle d\'entrée : vérifie dans le jeu si un niveau en demande une.</p>'}${six(y)}`}else eqp=`<h3>Meilleure équipe de ta box</h3>${choix()}${mdn()}<p>${s.md==='now'?'Pas encore 6 persos montés qui conviennent.':'Aucune équipe de 6 persos avec les types efficaces.'}</p>`}
+ rempl('d',`${ban(a)}<h2 style="margin-top:10px">${esc(a.nom)}</h2><p>${esc(a.g)}. ${etat(a)}${a.ds&&!pris(a)?' à prendre':''}</p>${a.ds?`<button class="act ${pris(a)?'on':''}" data-ds="${esc(a.id)}">${pris(a)?'DS notées comme prises, annuler':'J\'ai pris toutes les DS'}</button>`:''}${x.length?`<h3>À améliorer dans ta box</h3>${gr(x,([i,w])=>`<div>${perso(i,w==='Éveil Z'||!eveil(i)?w:'','a')}<small class="fo">Force ${top1(U[i])} au max</small></div>`,9)}`:a.ferme||a.g==='Autres modes'?'':'<p>Aucun perso de ta box à améliorer ici.</p>'}${g.length?`<h3>Persos à gagner que tu n'as pas</h3>${gr(g,i=>`<div class="p"><button class="p" data-p="${esc(i)}" aria-label="${esc(U[i].n)}, voir la fiche">${im(U[i].v,U[i].a)}<b>${esc(U[i].n)}</b><span class="tag a">Force ${top1(U[i])}</span></button>${bouton(i)}</div>`,6)}`:''}${ta>0?`<p class="note">Il donne aussi ${ta} perso${ta>1?'s':''} que tu as déjà.</p>`:''}${eqp}<p><a href="https://dbz-dokkanbattle.com${esc(a.u||(z!==undefined||a.g==='Z Battles'?'/zbattle/':'/quest/')+a.id)}" target="_blank" rel="noopener">Détail des niveaux et des récompenses</a></p><button id="x" style="margin-top:8px">Fermer</button>`);
+ if(!$('d').open)$('d').showModal();$('d').scrollTop=0}
+/* où trouver les médailles d'un perso */
+const ou=i=>{const m=[...new Set(manque(i).flat())];if(!m.length)return'';const L=[...new Set(m.flatMap(x=>SRC.get(x)||[]))].slice(0,4);const pas=m.some(x=>!(SRC.get(x)||[]).length)?'<p>Aucun événement ouvert ne donne les autres.</p>':'';return L.length?`<p>${pas?'Où en avoir une partie':'Où les avoir'} en ce moment :</p>${L.map(a=>`<button class="act li" data-a="${esc(a.id)}">${esc(a.nom)}</button>`).join('')}${pas}`:'<p>Aucun événement ouvert ne les donne en ce moment.</p>'};
+/* ---------- équipes */
+let TROUVE=[];
+const bo=b=>`<span class="im s" style="${pos('boss.webp?'+D.date,b.k,20,Math.ceil(D.nb/20))}"></span>`;
+function trouve(){const q=mots(s.q),o=[];
+ D.E.forEach((e,i)=>{if(fini(e))return;const en=pl(e.nom);if(q.every(w=>en.includes(w)))o.push([2.5,+e.id,e,i]);
+  else e.L.forEach((l,j)=>{const bn=l._b||(l._b=pl(l.b.map(b=>b.nom).join(' '))),t=en+' '+pl(l.nom)+' '+bn;if(q.every(w=>t.includes(w)))o.push([q.every(w=>bn.includes(w))?l.b.some(b=>pl(b.nom).startsWith(q[0]))?4:3:2,+e.id,e,i,j])})});
+ return o.sort((a,b)=>b[0]-a[0]||b[1]-a[1]||a[4]-b[4])}
+function liste(){
+ if(s.q.trim()){TROUVE=trouve();return TROUVE.slice(0,40).map(([,,e,i,j])=>j===undefined?evc(e,i):(l=>`<button class="cb" data-f="${esc(e.id)}|${j}" aria-pressed="${e.id===s.e&&j===s.l}"><span class="bo">${l.b.slice(0,3).map(bo).join('')}</span><span>${esc([...new Set(l.b.map(b=>b.nom))].join(' + ')||l.nom)}</span><small>${esc(e.nom)}<br>Combat ${esc(l.n)}</small></button>`)(e.L[j])).join('')||'<p>Aucun événement ouvert ne correspond.</p>'}
+ const L=D.E.map((x,i)=>[x,i]).filter(([x])=>!fini(x)&&(s.g==='Tous'||x.g===s.g));return L.map(([x,i])=>evc(x,i)).join('')||'<p>Aucun événement ouvert.</p>'}
+const evc=(x,i)=>`<button data-e="${esc(x.id)}" aria-pressed="${x.id===s.e}"><span class="ev" style="${pos('events.webp?'+D.date,i,5,Math.ceil(D.E.length/5))}"></span><span>${esc(x.nom)}</span><small>${x.fin?'Fin le '+esc(x.fin):'Permanent'}${x.ds?', '+(+x.ds)+' DS au total':''}</small></button>`;
+function eq(){return `<label for="q">Cherche un boss ou un événement</label><input id="q" type="search" placeholder="Broly, Beerus, Red Zone…" autocomplete="off" value="${esc(s.q)}">${filt(GR,s.q?'':s.g,'g')}
+ <div class="evs" id="evs">${liste()}</div><div id="ed">${combat()}</div>`}
+function combat(){
+ const e=D.E.find(x=>x.id===s.e)||D.E[0];s.e=e.id;const l=e.L[s.l]||e.L[s.l=0],t=l.T[s.t]||l.T[s.t=0],R=l.R,nc=c=>c.map(x=>D.cat[x]).join(' ou '),kt=[R.k,R.t].filter(Boolean).join(' ');
+ const qn=(R.qn||[]).map((x,j)=>[x,(R.q[j]||[]).find(i=>B[i])]);
+ const oblig=[...(R.c||[]).map(x=>`${x[1]===6?'uniquement':'au moins '+(+x[1])} « ${esc(nc(x[0]))} »`),kt?`uniquement ${esc(kt)}`:'',R.t5?'un perso de chaque type':'',...qn.map(x=>`avec ${esc(x[1]?U[x[1]].n:'['+x[0]+']')}`)].filter(Boolean).join(', ');
+ const int=R.b!=null?D.B[R.b].filter(i=>B[i]):[];
+ const regle=`<div class="regle">${l.ok?'':'<p><b>Règle non vérifiée :</b> regarde la fiche du combat dans le jeu avant de faire l\'équipe.</p>'}${oblig?`<p><b>Équipe obligatoire :</b> ${oblig}</p>`:l.ok&&!l.x.length?'<p><b>Équipe libre</b></p>':''}${l.x.map(x=>`<p><b>Attention :</b> ${esc(x)}</p>`).join('')}</div>`,regle2=`<div>${int.length?`<details><summary>${nbp(int.length)} de ta box interdit${int.length>1?'s':''} ici</summary><div class="g">${int.map(i=>perso(i)).join('')}</div></details>`:l.nb?`<p>${+l.nb} persos interdits dans ce combat, aucun n'est dans ta box.</p>`:''}${l.inf.length?`<p>${esc(l.inf.join(', ').replace(/^./,c=>c.toUpperCase()))}</p>`:''}</div>`;
+ const x=equipe(l,t);let team;
+ if(!x.l){const manq=x.m.filter(y=>y[0]<y[1]),q=qn.filter(y=>!y[1]);
+  const pq=q.length?`Il te faut ${q.map(y=>'['+esc(y[0])+']').join(', ')}.`:manq.length?manq.map(y=>`Il faut ${+y[1]} persos « ${esc(nc(y[2]))} », tu en as ${+y[0]}.`).join(' '):x.ct<6?`Il faut 6 persos autorisés, tu en as ${+x.ct}.`:'Tes persos autorisés ne suffisent pas pour former une équipe avec un bon leader.';
+  const au=R.s!=null?D.B[R.s].filter(i=>B[i]).sort((a,b)=>top1(U[b])-top1(U[a])):[];
+  team=R.s!=null?`<div class="no"><h2>Combat réservé à certains persos</h2><p>${q.length?pq+' Tu ne l\'as pas.':`Il n'accepte pas une équipe normale.${au.length?'':' Aucun perso autorisé n\'est dans ta box : ce sont surtout des persos donnés par l\'événement.'}`}</p>${au.length?`<h3>Persos autorisés que tu as</h3><div class="g">${au.slice(0,18).map(i=>perso(i,(R.q||[]).some(z=>z.includes(i))?'Obligatoire':'')).join('')}</div>`:''}</div>`:`<div class="no"><h2>${t.c?'Mission':'Combat'} impossible ${s.md==='now'?'pour le moment':'avec ta box'}</h2><p>${pq}</p>${s.md==='now'?'<p>Ce calcul ne compte que tes persos déjà montés. Regarde « Au max » pour savoir qui monter.</p>':''}</div>`}
+ else{const aev=x.tm.filter(eveil).length,azd=x.tm.filter(zdep).length;
+  team=six(x)+` <p class="note">${x.cov?x.cov<6?`Le leader renforce bien ${+x.cov} persos sur 6. `:'':'<b>Équipe faible :</b> aucun de tes leaders ne renforce vraiment ces persos. '}Dans chaque duo, le premier affiché se met à gauche. <b>Touche un perso</b> pour choisir ses doublons et voir quoi prendre dans son arbre.${aev?' La petite image en bas à droite montre le perso tel que tu l\'as aujourd\'hui dans ta box.':''}</p>${azd?`<p class="note"><b>${azd} perso${azd>1?'s':''} de cette équipe ${azd>1?'ont':'a'} besoin de ${azd>1?'leur':'son'} éveil Z</b> pour être fort${azd>1?'s':''}. Si c\'est déjà fait, ouvre ${azd>1?'leur':'sa'} fiche et coche-le.</p>`:''}`}
+ return `<label for="niv">Combat</label><select id="niv">${e.L.map((x,i)=>`<option value="${i}" ${i===s.l?'selected':''}>${esc(x.n)}. ${esc(x.nom)}</option>`).join('')}</select>
+ <div class="boss ${l.b.length>2?'nb':''}">${l.b.map(b=>`<div>${bo(b)}<span><b>${esc(b.nom)}</b><br>${esc(b.c)} ${esc(b.t)}${b.pv?', '+court(b.pv)+' PV':''}</span></div>`).join('')}${l.spe?`<div><span>Plus grosse attaque spéciale<br><b>${court(l.spe)} de dégâts</b></span></div>`:''}</div>
+ ${regle}${choix()}${mdn()}${l.T.length<2?'':'<div class="chips mis">'+l.T.map((x,i)=>`<button data-t="${i}" aria-pressed="${i===s.t}">${x.c?`Mission : ${x.n} « ${esc(x.c)} »${x.t5?' + 5 types':''}`:'Juste gagner'}</button>`).join('')+'</div>'}${team}${regle2}
+ <p class="note">« Au max » compte <b>tous tes persos au maximum</b> (éveils faits et niveau max), même ceux que tu n'as pas montés. « Maintenant » ne prend que ceux déjà montés, avec leur force d'aujourd'hui. Le choix tient compte de leur force, du leader, des catégories, des liens et des types du boss. Les règles d'entrée viennent de <a href="https://dokkan.fyi/stages/${esc(l.i||'')}" target="_blank" rel="noopener">la fiche du combat sur DOKKAN.FYI</a>. Chaque perso compte avec 0 doublon tant que tu n'as rien indiqué : touche-le pour choisir. Les équipes n'ont pas été testées en combat.</p>`}
+/* ---------- à monter */
+const top1=u=>c100(Math.max(u.f,u.z||0)),ouv=u=>(u.m||[]).some(m=>m.ev.some(z=>z.ok)),eu=i=>D.u[i]||0;
+/* un perso fort ne vaut le coup que s'il sert dans plusieurs équipes et si ses médailles sont disponibles */
+const PEU=12,sansMed=i=>{const m=[...new Set(manque(i).flat())];return m.length>0&&!m.some(x=>(SRC.get(x)||[]).length)};
+function avis(i){const u=U[i];
+ if(top1(u)>=60&&(connu||D.box[i])&&eu(i)<PEU)return[2,'Pas urgent','Fort, mais il sert dans très peu de tes équipes : tu as déjà mieux.'];
+ if(top1(u)>=60&&B[i]&&sansMed(i))return[2,'Attends','Il est utile, mais aucun événement ouvert ne donne ses médailles.'];
+ if(u.f>=60)return[1,'À monter','Il est fort tel quel, sans éveil Z.'];
+ if((u.z||0)>=60)return ouv(u)?[1,'À monter, avec son éveil Z','Il devient fort seulement après son éveil Z extrême : compte aussi ses médailles.']:[2,'Attends','Il devient fort après son éveil Z extrême, mais l\'événement est fermé.'];
+ if(top1(u)>=45)return[2,'Pas urgent','Correct, mais tu as mieux à faire de tes ressources.'];
+ return[3,'Pas prioritaire','Moins fort que la plupart des LR actuels.']}
+const nt=u=>`Force ${c100(u.f)} sur 100${u.z?`, ${c100(u.z)} après éveil Z extrême`:''}`;
+const eqs=i=>eu(i)?`<p>Au max, il est dans <b>${eu(i)} équipe${eu(i)>1?'s':''}</b> de l'onglet Équipes.</p>`:'';
+const val=i=>top1(U[i])*Math.sqrt(1+eu(i)),triV=(a,b)=>avis(a)[0]-avis(b)[0]||val(b)-val(a);
+const btm=i=>`<button class="act" data-m="${esc(i)}">Je l'ai monté au max</button>`;
+const ligne=(i,t)=>{const u=U[i],b=B[i],v=avis(i);return `<div class="row ${t?'top':''}"><button class="p" data-p="${esc(i)}" aria-label="${esc(u.n)}, voir la fiche">${im(u.v,actu(i))}</button><div>${t&&v[0]===1?`<h2>${t===1?'À monter en premier':'Ensuite'}</h2>`:''}<b>${esc(u.n)}</b><br><span class="v v${v[0]}">${v[1]}</span><p>${nt(u)}. ${v[2]}</p><p>${b.r==='LR'?`LR, niveau ${+b.v} sur 150`:`${esc(b.r)} niveau ${+b.v} dans ta box, ${u.r==='LR'?'devient LR':'s\'arrête à UR, mais très utile'}`}</p>${b.r==='LR'?`<div class="bar"><i style="width:${b.v/1.5}%"></i></div>`:''}${eqs(i)}${v[0]<3?etapes(i)+(b.z===1?'':medal(u)):''}${btm(i)}</div></div>`};
+const bloc=(k,L,n,f)=>L.slice(0,s.n[k]?999:n).map(f).join('')+(L.length>n&&!s.n[k]?`<button class="act" data-n="${k}">Voir les ${L.length-n} autres</button>`:'');
+function lr(){
+ const I=Object.keys(B),A=I.filter(i=>U[i].r==='LR'&&B[i].r!=='LR').sort(triV),L=I.filter(i=>B[i].r==='LR'&&B[i].v<149).sort(triV);
+ const R=I.filter(i=>U[i].r==='UR'&&(B[i].r!=='UR'||B[i].v<100)&&eu(i)>0).sort((a,b)=>val(b)-val(a)),T3=[...A,...L,...R].sort(triV).slice(0,3);
+ const Z=I.filter(i=>{const u=U[i],b=B[i];return b.r==='LR'&&b.v>=149&&b.z!==1&&u.z>=60&&u.z-u.f>=10}).sort((a,b)=>U[b].z-U[a].z);
+ return `<section>${T3.map((i,j)=>ligne(i,j+1)).join('')}</section>
+ <section><h2>${A.length} SSR et UR à passer en LR</h2><p class="note">Du plus utile au moins utile. La petite image montre le perso tel qu'il est dans ta box.</p>${bloc('a',A.filter(i=>!T3.includes(i)),8,i=>ligne(i))}</section>
+ <section><h2>${L.length} LR pas encore au niveau max</h2>${bloc('l',L.filter(i=>!T3.includes(i)),8,i=>ligne(i))}</section>
+ <section><h2>UR utiles à éveiller</h2><p class="note">Ils ne deviennent pas LR, mais ils servent dans tes équipes quand la règle manque de LR.</p><div class="g">${bloc('r',R,18,i=>perso(i,`${eu(i)} équipe${eu(i)>1?'s':''}`,'a'))||'<p>Aucun pour le moment.</p>'}</div></section>
+ <section><h2>Éveils Z extrêmes qui valent le coup</h2><p class="note">Tes LR déjà au max, du plus fort au moins fort après l'éveil. Touche un perso pour voir ses médailles et l'événement.</p><button class="act" data-zz="1" style="margin-bottom:14px">Cocher mes éveils Z déjà faits${zrest()?` (${zrest()} à vérifier)`:''}</button><div class="g">${Z.map(i=>perso(i,`${c100(U[i].f)} → ${c100(U[i].z)}${ouv(U[i])?'':', fermé'}`)).join('')}</div></section>
+ <p class="note">Force calculée avec les aptitudes actuelles de chaque perso et ses transformations, comparée aux ${+D.nl} LR du jeu. C'est une estimation : elle ne remplace pas un test en combat.</p>`}
+/* ---------- arbre de potentiel */
+const gain=i=>{const u=U[i],k=B[i]&&B[i].k||0;return u.b[k]-(k?u.b[k-1]:0)};
+const AP=[['Attaque supplémentaire','j'],['Coup critique','r'],['Esquive','b']],OFF={AGI:0,END:0,TEC:1,PUI:1,INT:2};
+const PCT=[55,69,79,90,100],nb=x=>(+x).toLocaleString('fr');
+const branches=u=>['bas à droite','haut à gauche',...(u.ta?['bas à gauche','haut à droite']:['haut à droite','bas à gauche'])];
+function doubl(i){const u=U[i],b=B[i];if(!b||!u.b)return'';const k=b.k||0,h=((D.H||[])[u.ht]||[])[k+1],o=Math.max(0,(D.box[i]&&D.box[i].x||1)-1);
+ return `<h3 id="dbh">Ses doublons débloqués</h3><div class="chips db" role="group" aria-labelledby="dbh">${[0,1,2,3,4].map(n=>`<button data-k="${n}" data-i="${esc(i)}" aria-pressed="${n===k}" aria-label="${dbl(n)}">${n}</button>`).join('')}</div><p class="note">${k?`<b>+${u.b[k-1]} de force</b> grâce à ${k>1?'ces':'ce'} ${dbl(k)}. `:''}${h?`Arbre rempli à ${h[0]} % : PV +${nb(h[1])}, ATT +${nb(h[2])}, DÉF +${nb(h[3])}. `:''}${k<4?`Un doublon de plus : +${gain(i)} de force.`:'Arbre complet.'}</p>${o>k?`<p>Tes captures montrent <b>${o+1} exemplaires</b> de ce perso. Tu peux en utiliser ${o-k>1?o-k:'un'} comme doublon${o-k>1?'s':''} pour ouvrir ${Math.min(4,o)-k>1?Math.min(4,o)-k+' branches':'une branche'}, si ce n'est pas déjà fait.</p>`:''}`}
+function arbre(i){const u=U[i];if(!u.po)return'';const k=B[i]?B[i].k||0:0,v=u.vo,t=v.reduce((a,x)=>a+x,0),L=branches(u),nv=[15,6,0];nv[u.po.indexOf(OFF[u.t])]+=5;
+ return `<h3>Arbre de potentiel : quoi prendre</h3><p>Quand l'arbre te fait choisir, prends la première de cette liste qui est proposée :</p><ol class="arb">${u.po.map((a,j)=>`<li><i class="ap ${AP[a][1]}"></i><b>${AP[a][0]}</b>${t>=5?`<small>${Math.round(100*v[a]/t)} %</small>`:''}</li>`).join('')}</ol>
+ <p><b>ATT SP boostée</b>, pas Avantage type offensif.<br><b>Avantage type défensif</b>, pas Soin boosté.</p>
+ <p>Branches à ouvrir, une par doublon : ${L.map((x,j)=>j<k?`<s>${x}</s>`:j===k&&B[i]?`<b>${x}</b>`:x).join(', puis ')}. Celle en bas à droite demande l'attaque spéciale au niveau 10.</p>
+ <p class="note">Arbre complet : ${u.po.filter((a,j)=>nv[j]).map(a=>`${AP[a][0]} niveau ${nv[u.po.indexOf(a)]}`).join(', ')}. ${t>=5?`Ordre et pourcentages : <a href="https://dokkan.fyi/characters/${esc(i)}" target="_blank" rel="noopener">${t} votes de joueurs</a>.`:`${t?`Seulement ${t} vote${t>1?'s':''} de joueurs`:'Aucun vote de joueur'} : ordre tiré surtout de ses aptitudes, moins sûr.`} Règles générales : <a href="https://dokkanessentials.com/Article-83" target="_blank" rel="noopener">guide Dokkan Essentials</a>.</p>`}
+/* ---------- portails */
+const vise=v=>U[v.i]&&!B[v.i]&&top1(U[v.i])>=75;
+const dt=x=>new Date(x).toLocaleString('fr',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+function chance(p){const k=p.V.filter(vise).length;return 100*(1-Math.pow(1-k*p.tx/100,p.nn)*(1-k*p.tg/100))}
+const rend=p=>chance(p)/p.prix*(p.gr?4/3:1);
+function avisP(p){const c=rend(p);return c>=.9?[1,p.et?'Étape 1 rentable':'Rentable']:c>=.5?[2,'Correct, pas urgent']:[3,'Garde tes pierres']}
+const bouton=(i,a='Je l\'ai eu')=>`<button class="act ${B[i]?'on':''}" data-o="${esc(i)}" aria-label="${B[i]?'Retirer':'Ajouter'} ${esc(U[i].n)}">${B[i]?'Dans ta box':a}</button>`;
+function por(){
+ const L=D.P.filter(p=>new Date(p.fin)>new Date()&&new Date(p.d)<=new Date()).sort((a,b)=>rend(b)-rend(a));if(!L.length)return'<section><h2>Aucun portail ouvert</h2></section>';
+ const ann=D.date<'2027-02-01'?'<div class="regle"><p><b>Garde des pierres pour l\'anniversaire.</b> Ses gros persos sont sortis le 28 janvier en 2025 et le 29 janvier en 2026. Il devrait donc arriver fin janvier, mais la date 2027 n\'est pas encore annoncée dans mes sources.</p></div>':'';return ann+L.map(p=>{const V=p.V.filter(v=>U[v.i]).sort((a,b)=>top1(U[b.i])-top1(U[a.i])),v=avisP(p),k=V.filter(vise),o=V.filter(x=>B[x.i]),c=chance(p),av=V.filter(x=>!B[x.i]&&!vise(x));
+ const ca=x=>{const u=U[x.i],e=D.pe[x.i]||0;return `<div class="p"><button class="p" data-p="${esc(x.i)}" aria-label="${esc(u.n)}, voir la fiche">${im(u.v,u.a)}<b>${esc(u.n)}</b><span class="tag">${esc(u.r)} ${esc(u.t)}</span> <span class="tag a">Force ${top1(u)}</span>${x.nv?' <span class="tag">Nouveau</span>':''}${B[x.i]?'':`<small>${e} équipe${e>1?'s':''} sur ${+D.kp}</small>`}${B[x.i]&&u.b&&(B[x.i].k||0)<4?`<small>1 doublon de plus : +${gain(x.i)} de force</small>`:''}</button>${bouton(x.i)}</div>`};
+ return `<section class="por"><h2>${esc(p.nom)}</h2><span class="v v${v[0]}">${v[1]}</span><p>Jusqu'au ${dt(p.fin)}. ${p.et?`${p.et>1?'Étape 1':'Multi'} : <b>${+p.prix} pierres</b> les 10 persos. Le prix des étapes suivantes n'est pas dans mes sources, regarde-le dans le jeu.`:`<b>${+p.prix} pierres</b> les 10 persos${p.gr?', la 4e multi est gratuite':''}.`}</p>
+ <p><b>${c.toLocaleString('fr',{maximumFractionDigits:0})} % de chance</b> par multi d'avoir ${k.length>1?`au moins un des ${k.length} persos`:'le perso'} à viser. Pour un perso précis : ${(100*(1-Math.pow(1-p.tx/100,p.nn)*(1-p.tg/100))).toLocaleString('fr',{maximumFractionDigits:1})} %.${p.lr.length?` ${p.lo?'Un UR ou un LR':'Un LR'} est garanti aux étapes ${p.lr.join(' et ')}, mais tu ne choisis pas lequel.`:''}</p>
+ <h3>À viser pour ta box</h3><div class="g">${k.map(ca).join('')||'<p>Aucun perso assez fort que tu n\'as pas.</p>'}</div>
+ ${o.length?`<details><summary>${nbp(o.length)} que tu as déjà</summary><div class="g">${o.map(ca).join('')}</div></details>`:''}${av.length?`<details><summary>${nbp(av.length)} moins fort${av.length>1?'s':''}</summary><div class="g">${av.map(ca).join('')}</div></details>`:''}</section>`}).join('')+`<p class="note">« Équipes » : dans combien d'équipes de Red Zone, Bataille suprême et défis récents le perso entrerait si tu l'avais. La petite image montre le perso tel qu'il sort du portail. Taux et persos : <a href="https://dokkan.fyi/summons" target="_blank" rel="noopener">DOKKAN.FYI</a>.</p>`}
+/* ---------- infos */
+function neuf(){
+ return `<section><h2>Changements depuis la dernière mise à jour</h2>${D.ch.length?D.ch.map(x=>x.p&&U[x.p]?`<div class="row"><button class="p" data-p="${esc(x.p)}" aria-label="voir la fiche">${im(U[x.p].v)}</button><div><b>${esc(U[x.p].n)}</b><p>${esc(x.x)}</p></div></div>`:`<p>${esc(x.x)}</p>`).join(''):'<p>Rien de nouveau pour ta box.</p>'}</section>
+ <section><h2>LR sortis ces 60 derniers jours</h2><p class="note">Du plus fort au moins fort, sans ceux que tu as déjà.</p><div class="g">${D.N.filter(i=>U[i]&&!B[i]).map(i=>`<div class="p"><button class="p" data-p="${esc(i)}" aria-label="${esc(U[i].n)}, voir la fiche">${im(U[i].v,U[i].a)}<b>${esc(U[i].n)}</b><span class="tag">Force ${top1(U[i])}</span></button>${bouton(i)}</div>`).join('')}</div></section>`}
+/* ---------- box */
+const ETAT=['Tous','LR','À passer LR','UR et SSR'];
+function boxL(){const q=mots(s.bq);return Object.keys(B).filter(i=>{const u=U[i],b=B[i];return(s.bt==='Tous'||u.t===s.bt)&&(s.bf==='Tous'||(s.bf==='LR'?b.r==='LR':s.bf==='À passer LR'?u.r==='LR'&&b.r!=='LR':u.r!=='LR'))&&cher(u,q)}).sort((a,b)=>(B[b].n||0)-(B[a].n||0)||top1(U[b])-top1(U[a]))}
+function boxG(){const L=boxL();return `<p><b>${nbp(L.length)}</b></p><div class="g">${bloc('b',L,60,i=>{const u=U[i],b=B[i];return `<button class="p" data-p="${esc(i)}" aria-label="${esc(u.n)}, voir la fiche">${im(b.a??(b.n&&!b.m?u.a??u.v:u.v),null)}<b>${esc(u.n)}</b><span class="tag">${esc(b.r)}${b.m?' au max':b.n?' ajouté':' niv. '+(+b.v)}</span> ${u.r==='LR'&&b.r!=='LR'?'<span class="tag a">Devient LR</span>':''}</button>`})}</div>`}
+function box(){const I=Object.keys(B);
+ return `<div class="barre"><button class="plus" data-aj="1">Ajouter un perso</button><p>${I.length} persos, dont ${I.filter(i=>B[i].r==='LR').length} LR</p></div>
+ <label for="bq">Cherche dans ta box</label><input id="bq" type="search" style="width:100%;max-width:520px;min-height:44px;padding:8px 12px;font:inherit;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:inherit" placeholder="Goku, Broly…" autocomplete="off" value="${esc(s.bq)}">${filt(['Tous',...TY],s.bt,'bt')}${filt(ETAT,s.bf,'bf')}<div id="bg">${boxG()}</div>
+ <p class="note">Box lue sur tes captures du 1er janvier 2027, plus tes ajouts. Les persos qui s'arrêtent à SSR, et les R et N, ne sont pas comptés : ils sont trop faibles pour servir.</p>${rappel()}<button class="act" data-sv="o" style="max-width:520px">Copie de mes réglages</button>`}
+/* ---------- éveils Z déjà faits : on touche les images */
+function zzL(){return `<div class="g">${zpt().map(i=>{const u=U[i],o=B[i].z===1;return `<button class="p zc ${o?'on':''}" data-z="${esc(i)}" aria-pressed="${o}">${im(u.v)}<b>${esc(u.n)}</b><span class="tag ${o?'a':'n'}">${o?'Fait':sup(u)?'Super éveil Z ?':'Éveil Z ?'}</span><small>${eu(i)} équipes</small></button>`}).join('')}</div>`}
+function zz(){rempl('aj',`<div class="h"><div class="t"><h2>Éveils Z faits</h2><button id="ax" class="act" style="width:auto;margin:0">Terminé</button></div><p class="note" style="margin:0">Touche ceux qui sont faits. « Super éveil Z » : coche seulement si le Super est fait, pas juste l'éveil normal.</p></div><div class="c" id="ac">${zzL()}</div>`);if($('d').open)$('d').close();$('aj').showModal()}
+/* ---------- copie des réglages hors de l'appli */
+/* hors de Claude, les réglages sont seulement sur cet appareil : rappelle la copie si un réglage est plus récent qu'elle */
+const rappel=()=>{if(window.claude)return'';const d=[...Object.values(AJ),...Object.values(FA)].map(x=>String(x.d)).sort().pop(),c=loc('coach-copie','');return d&&d>c?`<p class="regle"><b>Tes réglages sont gardés seulement sur cet appareil.</b> ${c?'Ils ont changé depuis ta dernière copie.':'Fais une copie pour ne pas les perdre.'}</p>`:''};
+const copie=()=>JSON.stringify({appli:'Coach Dokkan',date:date(),ajouts:AJ,faits:FA});
+const nbr=(n,x)=>`${n} ${x}${n>1?'s':''}`;
+function sauve(){const a=Object.keys(AJ).length,f=Object.values(FA).filter(x=>x.o).length;rempl('aj',`<div class="h"><div class="t"><h2>Copie de mes réglages</h2><button id="ax" class="act" style="width:auto;margin:0">Terminé</button></div></div><div class="c" id="ac"><p>Dans la copie : ${nbr(a,'perso')} que tu as réglé${a>1?'s':''} (ajouts, doublons, éveils) et ${nbr(f,'événement')} marqué${f>1?'s':''} fait${f>1?'s':''}. Ta box lue sur tes captures est déjà gardée à part.</p>
+ <h3>Garder une copie</h3><button id="sf" class="act" data-sv="f" ${down||!window.claude?'':'hidden'}>Enregistrer le fichier</button><button class="act" data-sv="c">Copier le texte</button><p class="note">Colle le texte dans tes notes, par exemple.</p><textarea id="st" class="ch" rows="3" readonly aria-label="Texte de la copie">${esc(copie())}</textarea>
+ <h3>Remettre une copie</h3><label for="si">Colle le texte ici</label><textarea id="si" class="ch" rows="3" autocomplete="off"></textarea><label for="sg" style="display:block;margin-top:8px">Ou choisis le fichier</label><input id="sg" type="file" accept=".json,.txt,application/json,text/plain" style="min-height:44px;max-width:100%"><button class="act" data-sv="r">Remettre cette copie</button><p class="note">Elle remplace tous tes réglages actuels. Tu pourras annuler juste après.</p></div>`);$('aj').showModal()}
+/* remplace tout : ce qui n'est pas dans la copie revient à son état de départ */
+function remet(c){const d=date();for(const[col,T]of[['ajouts',AJ],['faits',FA]]){const N=net(col,c[col]);for(const i of new Set([...Object.keys(T),...Object.keys(N)])){const v=N[i]?{...N[i],d}:col==='faits'?{o:0,ds:T[i].ds||0,d}:{o:D.box[i]?1:0,m:0,z:null,k:0,d};T[i]=v}garde('coach-'+col,T);if(db)Promise.all(Object.keys(T).map(i=>db.doc(col+'/'+i).set(T[i]))).catch(()=>toast('Gardé sur cet appareil, mais pas encore enregistré en ligne'))}refaire();sale=true}
+async function sauveClic(q){
+ if(q==='f'){try{const n=`coach-dokkan-${date().slice(0,10)}.json`;if(down)await down.save({filename:n,data:copie()});else{const f=new File([copie()],n,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return;throw e}}else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}}garde('coach-copie',date());toast('Copie enregistrée')}catch{toast('Fichier non enregistré. Copie plutôt le texte.')}}
+ else if(q==='c'){let ok=false;try{await navigator.clipboard.writeText($('st').value);ok=true}catch{$('st').focus();$('st').select();try{ok=document.execCommand('copy')}catch{}}if(ok)garde('coach-copie',date());toast(ok?'Texte copié':'Texte sélectionné : copie-le à la main')}
+ else{let c;try{c=JSON.parse($('si').value.trim())}catch{}if(!c||c.appli!=='Coach Dokkan'||!c.ajouts||typeof c.ajouts!=='object'){toast('Ce texte n\'est pas une copie de Coach Dokkan. Rien n\'a changé.');return}
+  const av=JSON.parse(copie());remet(c);sauve2();toast('Copie remise, équipes recalculées',()=>{remet(av);sauve2();toast('Annulé')})}}
+function sauve2(){if($('aj').open&&$('st')){$('aj').close();sauve()}}
+/* ---------- ajouter un perso */
+function ajL(){const q=mots(s.aq),L=Object.keys(U).filter(i=>(s.at==='Tous'||U[i].t===s.at)&&cher(U[i],q)).sort((a,b)=>U[b].d<U[a].d?-1:U[b].d>U[a].d?1:0),n=s.n.aj||45;
+ return L.length?`<p class="note">${q.length||s.at!=='Tous'?L.length+' persos trouvés':'Les plus récents d\'abord'}. Ils sont montrés comme ils sortent du portail.</p><div class="g">${L.slice(0,n).map(i=>{const u=U[i];return `<div class="p">${im(u.a??u.v,u.a!=null?u.v:null)}<b>${esc(u.n)}</b><small>${esc(u.s)}</small><span class="tag">${esc(u.t)}</span> ${u.r==='LR'?'<span class="tag a">Devient LR</span>':''}${bouton(i,'Ajouter')}</div>`}).join('')}</div>${L.length>n?'<button class="act" data-plus="1">Voir plus</button>':''}`:'<p>Aucun perso ne correspond. Essaie juste « Goku » ou « Vegeta » et choisis le type.</p>'}
+function ouvre(){s.aq='';s.at='Tous';s.n.aj=45;rempl('aj',`<div class="h"><div class="t"><h2>Ajouter un perso</h2><button id="ax" class="act" style="width:auto;margin:0">Terminé</button></div><input id="aq" type="search" placeholder="Nom du perso" aria-label="Nom du perso" autocomplete="off">${filt(['Tous',...TY],'Tous','at')}</div><div class="c" id="ac">${ajL()}</div>`);$('aj').showModal()}
+/* réécrit une fenêtre sans détruire le message qui s'y trouve peut-être */
+function rempl(id,h){const m=$('toast'),d=$(id),la=d.contains(m);if(la)document.body.append(m);d.innerHTML=h;if(la&&m.textContent)d.append(m)}
+let tt,annule=null;const toast=(x,an)=>{annule=an||null;$('toast').innerHTML=esc(x)+(an?' <button data-un="1">Annuler</button>':'');(($('aj').open&&$('aj'))||($('d').open&&$('d'))||document.body).append($('toast'));clearTimeout(tt);tt=setTimeout(()=>{$('toast').textContent='';document.body.append($('toast'))},an?7000:3500)};
+async function ecrit(col,id){const T=col==='faits'?FA:AJ;garde('coach-'+col,T);if(db)try{await db.doc(col+'/'+id).set(T[id])}catch(e){toast('Gardé sur cet appareil, mais pas encore enregistré en ligne')}}
+const date=()=>new Date().toISOString();
+function bascule(i){const o=B[i]?0:1;AJ[i]={...(o?AJ[i]:{}),o,d:date()};refaire();toast(`${U[i].n} ${o?'ajouté à':'retiré de'} ta box, équipes recalculées`);ecrit('ajouts',i)}
+function note(i,k,v,muet){const av=AJ[i]?{...AJ[i]}:null;AJ[i]={...AJ[i],o:1,[k]:v,d:date()};refaire();ecrit('ajouts',i);
+ if(!muet)toast(k==='k'?`${U[i].n} : ${dbl(v)}, équipes recalculées`:k==='m'?`${U[i].n} : ${v?'noté au max':'plus noté au max'}`:`${U[i].n} : éveil Z ${v?'noté fait':'noté pas fait'}`,()=>{AJ[i]={...(av||{o:1}),d:date()};if(!av||av[k]===undefined)AJ[i][k]=k==='z'?(D.box[i]?null:0):0;refaire();ecrit('ajouts',i);toast('Annulé')})}
+function maj(t,i){const b=t.closest('#aj,#d,#m');document.querySelectorAll(`[data-o="${i}"]`).forEach(x=>{const l=x.closest('#aj')?'Ajouter':x.closest('#d')?'Ajouter à ma box':'Je l\'ai eu';x.classList.toggle('on',!!B[i]);x.textContent=B[i]?(x.closest('#d')?'Retirer de ma box':'Dans ta box'):l})}
+function draw(keep){
+ const x=keep&&$('evs')?.scrollLeft;$('m').innerHTML={dep:depP,eq,por,lr,box}[s.v]();garde('coach',{v:s.v,dg:s.dg,md:s.md,e:s.e,l:s.l,t:s.t,g:s.g});
+ document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===s.v));
+ const ev=$('evs');if(ev){if(keep)ev.scrollLeft=x;else{const a=ev.querySelector('[aria-pressed=true]');ev.scrollLeft=a?a.offsetLeft-ev.offsetLeft-8:0}}}
+let sale=false,fid='';
+/* sa force vient d'un bonus par allié de ces catégories : la note suppose environ 4 alliés */
+const avec=u=>{if(!u.th)return'';const n=Object.keys(B).filter(i=>U[i]!==u&&(u.tb?u.tb.every(c=>U[i].k.includes(c)):u.th.some(c=>U[i].k.includes(c)))).length,x=(u.tb||u.th).map(c=>'«\u00a0'+esc(D.cat[c]||'')+'\u00a0»').join(u.tb?' et ':' ou '),z=u.z?1:0;return `<p class="regle">Cette force, c'est avec 5 alliés ${x} dans l'équipe. Sans eux : <b>${c100(u.fs[z])} sur 100</b>${z?' après éveil Z':''}. Tu as ${n} de ces alliés dans ta box${n<5?' : pas assez pour l\'instant':''}. Les équipes proposées en tiennent compte.</p>`};
+function fiche(i){fid=i;const u=U[i],b=B[i];rempl('d',`<div style="width:150px;margin:auto">${im(u.v,actu(i))}</div><h2 style="text-align:center;margin-top:10px">${esc(u.n)}</h2><p style="text-align:center">${esc(u.s)}<br>${esc(u.r)} ${esc(u.c)} ${esc(u.t)}${b?`<br>Dans ta box : ${esc(b.r)}${b.m?', au max':b.n?', ajouté dans l\'appli':' niveau '+(+b.v)}`:''}</p><p><b>${nt(u)}</b>${u.ma?'<br><small>Note ajustée à la main : le calcul se trompait sur ce perso.</small>':''}</p>${avec(u)}${doubl(i)}${arbre(i)}${u.p||u.lf?'<h3>Le perso</h3>':''}${u.p?`<p>Place conseillée : <b>${esc(u.p)}</b></p>`:''}${u.lf?`<p>Aptitude leader : ${esc(u.lf)}</p>`:''}${etapes(i)}${b&&b.z===1?'':medal(u)}<p><a href="https://dokkan.fyi/characters/${esc(i)}" target="_blank" rel="noopener">Fiche complète sur DOKKAN.FYI</a></p>${b?`${u.z!=null?`<button class="act ${b.z===1?'on':''}" data-zf="${esc(i)}">${sup(u)?'Super éveil Z':'Éveil Z'} ${b.z===1?'fait, annuler':'déjà fait'}</button>`:''}${b.m?`<button class="act on" data-m0="${esc(i)}">Noté au max, annuler</button>`:b.r===u.r&&b.a==null&&!b.n&&b.v>=vmax(u)-1?'':btm(i)}`:''}<button class="act ${b?'on':''}" data-o="${esc(i)}">${b?'Retirer de ma box':'Ajouter à ma box'}</button>${dou?`<button data-a="${esc(dou)}" style="margin-top:8px">Retour à l'événement</button>`:''}<button id="x" style="margin-top:8px">Fermer</button>`);if(!$('d').open)$('d').showModal();$('d').scrollTop=0}
+/* combat choisi dans la recherche : on affiche son équipe sans perdre la liste */
+function montre(){document.querySelectorAll('#evs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f?b.dataset.f===s.e+'|'+s.l:b.dataset.e===s.e));$('ed').innerHTML=combat();garde('coach',{...loc('coach',{}),e:s.e,l:s.l,t:s.t});$('ed').scrollIntoView({block:'start'})}
+/* après un changement d'état : la fiche ouverte puis la page */
+function rafr(i){if($('d').open){sale=true;if(i){const y=$('d').scrollTop;fiche(i);$('d').scrollTop=y}}else if($('aj').open){sale=true;if($('ac').querySelector('.zc'))$('ac').innerHTML=zzL()}else{const y=scrollY;draw(1);scrollTo(0,y)}}
+const press=(e,a)=>e.target.closest('.filt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[a]===s[a]));
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.v=b.dataset.v;s.n={};if(D){draw();scrollTo(0,0)}else document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-selected',x===b))};
+document.onclick=e=>{const b=e.target.closest('button');if(!b||!D||b.closest('#nav'))return;const q=b.dataset;
+ if(b.id==='x')$('d').close();else if(b.id==='ax')$('aj').close();
+ else if(q.o){bascule(q.o);maj(b,q.o);if(b.closest('#aj,#d'))sale=true;if(!b.closest('#aj,#d')&&s.v==='dep'){const y=scrollY;draw(1);scrollTo(0,y)}}
+ else if(q.un){const f=annule;annule=null;if(f){f();rafr($('d').open&&fid)}}
+ else if(q.m||q.m0){const i=q.m||q.m0;note(i,'m',q.m?1:0);rafr(i)}else if(q.k){const n=+q.k,i=q.i;if(n!==(B[i].k||0)){note(i,'k',n);rafr(i);$('d').querySelector(`[data-k="${n}"]`)?.focus({preventScroll:true})}}else if(q.zf){note(q.zf,'z',B[q.zf].z===1?0:1);rafr(q.zf)}else if(q.z){note(q.z,'z',B[q.z].z===1?0:1,1);sale=true;const y=$('ac').scrollTop;$('ac').innerHTML=zzL();$('ac').scrollTop=y}
+ else if(q.sv)q.sv==='o'?sauve():sauveClic(q.sv);else if(q.zz)zz();else if(q.md){s.md=q.md;garde('coach',{...loc('coach',{}),md:s.md});if($('d').open&&dou){const y=$('d').scrollTop;even(dou);$('d').scrollTop=y;sale=true}else draw(1)}
+ else if(q.ds){const a=D.A.find(x=>x.id===q.ds);FA[a.id]={o:pris(a)?0:1,ds:a.ds,d:date()};ecrit('faits',a.id);AI.clear();even(a.id);sale=true}
+ else if(q.fb){s.n.fb=1;$('dl').innerHTML=dep()}
+ else if(q.f){const[e,l]=q.f.split('|');s.e=e;s.l=+l;s.t=0;montre()}
+ else if(q.va){$('d').close();s.v='eq';s.e=q.va;s.l=s.t=0;s.q='';s.g='Tous';draw();scrollTo(0,0)}else if(q.a)even(q.a);else if(q.dg){s.dg=q.dg;s.dq='';s.n.dep=0;$('dq').value='';press(e,'dg');$('dl').innerHTML=dep()}else if(q.dn){s.n.dep=(s.n.dep||24)+48;$('dl').innerHTML=dep()}
+ else if(q.aj)ouvre();else if(q.plus){s.n.aj+=60;$('ac').innerHTML=ajL()}
+ else if(q.at){s.at=q.at;s.n.aj=45;press(e,'at');$('ac').innerHTML=ajL();$('ac').scrollTop=0}
+ else if(q.bt){s.bt=q.bt;s.n.b=0;press(e,'bt');$('bg').innerHTML=boxG()}else if(q.bf){s.bf=q.bf;s.n.b=0;press(e,'bf');$('bg').innerHTML=boxG()}
+ else if(q.n){const y=scrollY;s.n[q.n]=1;q.n==='b'?$('bg').innerHTML=boxG():draw(1);scrollTo(0,y)}
+ else if(q.p)fiche(q.p);else if(q.g){s.g=q.g;s.q='';draw();$('m').querySelector(`[data-g="${q.g}"]`).focus()}else if(q.e){s.e=q.e;s.l=s.t=0;s.q?montre():draw(1)}else if(q.t){s.t=+q.t;draw(1)}};
+document.oninput=e=>{const t=e.target;if(t.id==='sg'){if(t.files[0])t.files[0].text().then(x=>{$('si').value=x});return}if(t.id==='dq'){s.dq=t.value;s.n.dep=0;$('dl').innerHTML=dep();document.querySelectorAll('[data-dg]').forEach(b=>b.setAttribute('aria-pressed',!s.dq&&b.dataset.dg===s.dg))}
+ else if(t.id==='q'){s.q=t.value;{const L=s.q.trim()?trouve():[];if(L.length){s.e=L[0][2].id;s.l=L[0][4]||0;s.t=0}$('evs').innerHTML=liste();$('evs').scrollLeft=0;$('ed').innerHTML=combat()}document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',!s.q&&b.dataset.g===s.g))}
+ else if(t.id==='bq'){s.bq=t.value;s.n.b=0;$('bg').innerHTML=boxG()}else if(t.id==='aq'){s.aq=t.value;s.n.aj=45;$('ac').innerHTML=ajL();$('ac').scrollTop=0}};
+$('m').onchange=e=>{if(e.target.id==='niv'){s.l=+e.target.value;s.t=0;draw(1);$('niv').focus()}};
+for(const d of['d','aj']){$(d).onclick=e=>{if(e.target===$(d))$(d).close()};$(d).addEventListener('close',()=>{if(!$('d').open)dou=null;if(sale&&!$('aj').open&&!$('d').open){sale=false;const y=scrollY;draw(1);scrollTo(0,y)}})}
+/* infos trop vieilles (les mises à jour passent le lundi et le jeudi), ou partie que la dernière mise à jour n'a pas pu relire */
+const jma=d=>String(d).slice(0,10).split('-').reverse().join('/');
+function alerte(){const j=Math.floor((Date.now()-Date.parse(D.date+'T12:00:00Z'))/864e5),L=[];
+ if(j>5)L.push(`<p><b>Infos vieilles de ${j} jours.</b> La mise à jour automatique n'est pas passée. ${window.claude?'Écris « mets à jour Coach Dokkan » dans ta conversation avec Claude.':'Regarde l\'onglet Actions de ton dépôt GitHub.'} En attendant, il peut manquer des événements, des portails et des persos.</p>`);
+ if((D.pb||[]).length)L.push(`<p><b>Pas à jour :</b> ${D.pb.map(x=>`${esc(x.n)} (infos du ${esc(jma(x.d))})`).join(', ')}. Le site ne répondait pas, l'appli réessaiera à la prochaine mise à jour.</p>`);
+ $('al').innerHTML=L.length?`<div class="regle al" role="alert">${L.join('')}</div>`:''}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D)alerte()});
+const js=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([js('data.json'),js('persos.json')]).then(([a,b])=>{D=a;U=b;D.u=D.u||{};D.pe=D.pe||{};refaire();$('maj').textContent='Mis à jour le '+jma(D.date);alerte();if(!['dep','eq','por','lr','box'].includes(s.v))s.v='dep';draw();enligne()}).catch(()=>{$('m').textContent='Les données n\'ont pas pu être chargées. Recharge la page.'});
+/* ---------- ajouts gardés en ligne : les mêmes sur le téléphone et l'ordinateur */
+async function enligne(){if(!window.claude){navigator.storage?.persist?.().catch(()=>{});return}claude.use('downloads').then(x=>{down=x;if($('sf'))$('sf').hidden=!x}).catch(()=>{});try{db=window.claude&&await claude.use('db')}catch{}if(!db)return;
+ for(const[col,T]of[['ajouts',AJ],['faits',FA]]){let premier=true;
+ db.collection(col).onSnapshot(async c=>{let ch=false;const vu={};for(const d of c.docs){const v=net1(col,d.data());if(!v)continue;vu[d.id]=v;if(!T[d.id]||String(v.d)>String(T[d.id].d)){T[d.id]={...v};ch=true}}
+  if(ch){garde('coach-'+col,T);refaire();if($('aj').open||$('d').open)sale=true;else if(document.activeElement?.tagName!=='INPUT'){const y=scrollY;draw(1);scrollTo(0,y)}}
+  if(premier&&!(c.metadata&&c.metadata.fromCache)){premier=false;for(const i in T)if(!vu[i]||T[i].d>vu[i].d)try{await db.doc(col+'/'+i).set(T[i])}catch{}}},()=>{})}}
+}
+</script></body></html>
